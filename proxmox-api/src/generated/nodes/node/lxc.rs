@@ -1143,9 +1143,8 @@ impl crate::types::bounded_string::BoundedString for EntrypointStr {
     const MIN_LENGTH: Option<usize> = None::<usize>;
     const MAX_LENGTH: Option<usize> = None::<usize>;
     const DEFAULT: Option<&'static str> = Some("/sbin/init");
-    const PATTERN: Option<&'static str> = Some("(?^:[^\\x00-\\x08\\x10-\\x1F\\x7F]+)");
-    const TYPE_DESCRIPTION: &'static str =
-        "a string with pattern r\"(?^:[^\\x00-\\x08\\x10-\\x1F\\x7F]+)\" and no length constraints";
+    const PATTERN: Option<&'static str> = None::<&'static str>;
+    const TYPE_DESCRIPTION: &'static str = "a string with no length constraints";
     fn get_value(&self) -> &str {
         &self.value
     }
@@ -1184,10 +1183,8 @@ impl crate::types::bounded_string::BoundedString for EnvStr {
     const MIN_LENGTH: Option<usize> = None::<usize>;
     const MAX_LENGTH: Option<usize> = None::<usize>;
     const DEFAULT: Option<&'static str> = None::<&'static str>;
-    const PATTERN: Option<&'static str> = Some(
-        "(?^:(?:\\w+=[^\\x00-\\x08\\x10-\\x1F\\x7F]*)(?:\\0\\w+=[^\\x00-\\x08\\x10-\\x1F\\x7F]*)*)",
-    );
-    const TYPE_DESCRIPTION: &'static str = "a string with pattern r\"(?^:(?:\\w+=[^\\x00-\\x08\\x10-\\x1F\\x7F]*)(?:\\0\\w+=[^\\x00-\\x08\\x10-\\x1F\\x7F]*)*)\" and no length constraints";
+    const PATTERN: Option<&'static str> = None::<&'static str>;
+    const TYPE_DESCRIPTION: &'static str = "a string with no length constraints";
     fn get_value(&self) -> &str {
         &self.value
     }

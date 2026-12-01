@@ -60,10 +60,8 @@ impl crate::types::bounded_string::BoundedString for UseridStr {
     const MIN_LENGTH: Option<usize> = None::<usize>;
     const MAX_LENGTH: Option<usize> = None::<usize>;
     const DEFAULT: Option<&'static str> = None::<&'static str>;
-    const PATTERN: Option<&'static str> = Some(
-        "(?^:^(?^:[^\\s:/]+)\\@(?^:[A-Za-z][A-Za-z0-9\\.\\-_]+)(?:!(?^:[A-Za-z][A-Za-z0-9\\.\\-_]+))?$)",
-    );
-    const TYPE_DESCRIPTION: &'static str = "a string with pattern r\"(?^:^(?^:[^\\s:/]+)\\@(?^:[A-Za-z][A-Za-z0-9\\.\\-_]+)(?:!(?^:[A-Za-z][A-Za-z0-9\\.\\-_]+))?$)\" and no length constraints";
+    const PATTERN: Option<&'static str> = None::<&'static str>;
+    const TYPE_DESCRIPTION: &'static str = "a string with no length constraints";
     fn get_value(&self) -> &str {
         &self.value
     }

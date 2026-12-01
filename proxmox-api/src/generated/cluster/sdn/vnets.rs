@@ -325,9 +325,8 @@ impl crate::types::bounded_string::BoundedString for AliasStr {
     const MIN_LENGTH: Option<usize> = None::<usize>;
     const MAX_LENGTH: Option<usize> = Some(256usize);
     const DEFAULT: Option<&'static str> = None::<&'static str>;
-    const PATTERN: Option<&'static str> = Some("(?^i:[\\(\\)-_.\\w\\d\\s]{0,256})");
-    const TYPE_DESCRIPTION: &'static str =
-        "a string with pattern r\"(?^i:[\\(\\)-_.\\w\\d\\s]{0,256})\" and length at most 256";
+    const PATTERN: Option<&'static str> = None::<&'static str>;
+    const TYPE_DESCRIPTION: &'static str = "a string with length at most 256";
     fn get_value(&self) -> &str {
         &self.value
     }

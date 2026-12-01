@@ -64,10 +64,8 @@ impl crate::types::bounded_string::BoundedString for ConfigKeysStr {
     const MIN_LENGTH: Option<usize> = None::<usize>;
     const MAX_LENGTH: Option<usize> = None::<usize>;
     const DEFAULT: Option<&'static str> = None::<&'static str>;
-    const PATTERN: Option<&'static str> = Some(
-        "(?^:^(:?(?^i:[0-9a-z\\-_\\.]+:[0-9a-zA-Z\\-_]+))(:?[;, ](?^i:[0-9a-z\\-_\\.]+:[0-9a-zA-Z\\-_]+))*$)",
-    );
-    const TYPE_DESCRIPTION: &'static str = "a string with pattern r\"(?^:^(:?(?^i:[0-9a-z\\-_\\.]+:[0-9a-zA-Z\\-_]+))(:?[;, ](?^i:[0-9a-z\\-_\\.]+:[0-9a-zA-Z\\-_]+))*$)\" and no length constraints";
+    const PATTERN: Option<&'static str> = None::<&'static str>;
+    const TYPE_DESCRIPTION: &'static str = "a string with no length constraints";
     fn get_value(&self) -> &str {
         &self.value
     }

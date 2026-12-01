@@ -2,6 +2,7 @@ use std::collections::BTreeSet;
 
 use proc_macro2::TokenStream;
 use quote::{ToTokens, quote};
+use regex::Regex;
 use syn::{Ident, spanned::Spanned};
 
 use crate::raw::KnownFormat;
@@ -250,6 +251,17 @@ impl ToTokens for BoundedStringDef {
             }
         };
 
+        let pattern = self
+            .pattern
+            .as_ref()
+            .and_then(|str| match Regex::new(&str) {
+                Ok(_) => Some(str.to_string()),
+                Err(e) => {
+                    log::warn!("Encountered invalid regex pattern: {:?}. {str}", e);
+                    None
+                }
+            });
+
         let bounded_string = quote!(crate::types::bounded_string::BoundedString);
         let name = Ident::new(&self.name, quote!().span());
         let error = quote!(crate::types::bounded_string::BoundedStringError);
@@ -258,7 +270,7 @@ impl ToTokens for BoundedStringDef {
         let min_len = opt_to_tokens_usize(self.min_length);
         let max_len = opt_to_tokens_usize(self.max_length);
         let default_val = opt_to_tokens_str(&self.default_val);
-        let regex_pattern = opt_to_tokens_str(&self.pattern);
+        let regex_pattern = opt_to_tokens_str(&pattern);
 
         let formatted_length = match (self.min_length, self.max_length) {
             (Some(min), Some(max)) => format!("length between {} and {}", min, max),
@@ -267,7 +279,7 @@ impl ToTokens for BoundedStringDef {
             (None, None) => "no length constraints".to_string(),
         };
 
-        let error_message = match &self.pattern {
+        let error_message = match &pattern {
             None => format!("a string with {}", formatted_length),
             Some(pattern) => format!(
                 "a string with pattern r\"{}\" and {}",
